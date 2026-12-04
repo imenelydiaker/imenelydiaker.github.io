@@ -8,7 +8,7 @@ date: 2025-07-22
 location: "Paris, France"
 ---
 
-Introduction to AI Agents, specificaly to LLM agents.
+Introduction to AI Agents, specifically LLM agents.
 
 Summary
 ======
