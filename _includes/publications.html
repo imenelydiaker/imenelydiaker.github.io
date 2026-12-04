@@ -1,33 +1,28 @@
 {% capture me %}{{ site.author.name }}{% endcapture %}
 {% capture me_bold %}<strong>{{ site.author.name }}</strong>{% endcapture %}
+{%- comment -%} spaces around the dot so the meta line can wrap between items {%- endcomment -%}
+{% capture sep %} <span class="card__sep">·</span> {% endcapture %}
 
 <ol class="pubs">
   {% for pub in site.data.publications %}
-    {% assign fig_link = pub.url | default: pub.project | default: pub.code %}
-    <li class="pub{% if pub.image %} pub--fig{% endif %}">
-      {% if pub.image %}
-        {% if fig_link %}<a class="pub__fig" href="{{ fig_link }}" tabindex="-1" aria-hidden="true">{% else %}<div class="pub__fig">{% endif %}
-          <img src="{{ pub.image | relative_url }}" alt="Main figure of {{ pub.title | escape }}" loading="lazy" decoding="async">
-        {% if fig_link %}</a>{% else %}</div>{% endif %}
-      {% endif %}
-      <div class="pub__body">
-        <p class="pub__title">
-          {% if pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
-        </p>
-        <p class="pub__authors">{{ pub.authors | replace: me, me_bold }}</p>
-        <p class="pub__meta">
-          {% if pub.venue %}{{ pub.venue }}{% endif %}
-          {% if pub.venue and pub.year %}<span class="card__sep">·</span>{% endif %}
-          {% if pub.year %}{{ pub.year }}{% endif %}
-        </p>
-        {% if pub.url or pub.code or pub.project %}
-          <ul class="pub__links">
-            {% if pub.url %}<li><a href="{{ pub.url }}">{% include icons.html name="file-lines" %} Paper</a></li>{% endif %}
-            {% if pub.code %}<li><a href="{{ pub.code }}">{% include icons.html name="github" %} Code</a></li>{% endif %}
-            {% if pub.project %}<li><a href="{{ pub.project }}">{% include icons.html name="arrow-up-right-from-square" %} Project page</a></li>{% endif %}
-          </ul>
-        {% endif %}
-      </div>
+    {% capture year %}{{ pub.year }}{% endcapture %}
+    <li class="pub"{% if pub.id %} id="pub-{{ pub.id }}"{% endif %}>
+      <p class="pub__title">
+        {% if pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+      </p>
+      <p class="pub__authors">{{ pub.authors | replace: me, me_bold }}</p>
+      {%- comment -%} trimmed so each separator is exactly one space, a dot and one space {%- endcomment -%}
+      <p class="pub__meta">
+        {%- if pub.venue -%}<span class="pub__venue">{{ pub.venue }}</span>{%- endif -%}
+        {%- comment -%} skip the year when the venue already says it, e.g. "ICLR 2025" {%- endcomment -%}
+        {%- unless pub.venue contains year -%}
+          {%- if pub.venue and pub.year -%}{{ sep }}{%- endif -%}
+          {%- if pub.year -%}{{ pub.year }}{%- endif -%}
+        {%- endunless -%}
+        {%- if pub.url -%}{{ sep }}<a class="pub__link" href="{{ pub.url }}">Paper</a>{%- endif -%}
+        {%- if pub.code -%}{{ sep }}<a class="pub__link" href="{{ pub.code }}">Code</a>{%- endif -%}
+        {%- if pub.project -%}{{ sep }}<a class="pub__link" href="{{ pub.project }}">Project page</a>{%- endif -%}
+      </p>
     </li>
   {% endfor %}
 </ol>
