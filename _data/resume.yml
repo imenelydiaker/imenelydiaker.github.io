@@ -1,7 +1,7 @@
 # Source of truth for the Resume section on the home page and for /cv/.
 # Dates and titles follow the LinkedIn profile export.
 experience:
-  - role: "AI PhD Student"
+  - role: "Doctoral Researcher (Agents and Evaluation)"
     place: "Esker"
     dates: "May 2023 – present"
     details:
@@ -54,7 +54,7 @@ experience:
       - "Conception and implementation of a hybrid recommender system based on deep learning."
 
 education:
-  - degree: "Ph.D in Machine Learning"
+  - degree: "PhD in Computer Science (AI)"
     place: "INSA Lyon"
     dates: "December 2023 – December 2026"
   - degree: "M.S. in Computer Science, Data Mining"
